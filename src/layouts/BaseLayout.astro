@@ -7,7 +7,12 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SEO from "../components/primitives/SEO.astro";
 import SiteIcons from "../components/primitives/SiteIcons.astro";
 import JsonLd from "../components/primitives/JsonLd.astro";
-import { buildGraph, personSchema, websiteSchema, webPageSchema } from "../lib/schema";
+import {
+  buildGraph,
+  personSchema,
+  websiteSchema,
+  webPageSchema,
+} from "../lib/schema";
 import { isEditMarkupEnabled } from "../lib/admin/edit-mode";
 import { pageCanonical } from "../lib/canonical";
 import { inferredMarkdownHref } from "../lib/markdown";
@@ -29,7 +34,9 @@ interface Props {
 }
 
 const { standalone = false, ...seoProps } = Astro.props;
-const originTrial = import.meta.env.PUBLIC_WEBMCP_ORIGIN_TRIAL_TOKEN as string | undefined;
+const originTrial = import.meta.env.PUBLIC_WEBMCP_ORIGIN_TRIAL_TOKEN as
+  | string
+  | undefined;
 const canonicalURL = seoProps.canonical ?? pageCanonical(Astro.url.pathname);
 // A noindex page (404, /search, admin preview) has no canonical markdown twin.
 // Without this guard the 404 route advertises `<unknown-path>.md`, sending agents
@@ -55,26 +62,26 @@ const editMarkupEnabled = isEditMarkupEnabled();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="is-agentic-site-type" content="content" />
+    <meta
+      name="google-site-verification"
+      content="hif_cn9hF2RVSnTq5HwjSkKrXqJT9Q6BR_FaBBmr-20"
+    />
     <SiteIcons />
     <SEO {...seoProps} markdownHref={markdownHref} />
-    {
-      originTrial && (
-        <meta http-equiv="origin-trial" content={originTrial} />
-      )
-    }
+    {originTrial && <meta http-equiv="origin-trial" content={originTrial} />}
     <Font cssVariable="--font-fraunces" preload />
     <Font cssVariable="--font-inter" preload />
     <script is:inline>
       // Search loads Pagefind at runtime; ClientRouter + Vite prefetch can
       // infinite-loop that import and kill the tab. Force a full navigation.
       document.addEventListener(
-        'click',
+        "click",
         function (event) {
           var el = event.target;
           if (!el || !el.closest) return;
-          var link = el.closest('a[href]');
+          var link = el.closest("a[href]");
           if (!link) return;
-          var href = link.getAttribute('href');
+          var href = link.getAttribute("href");
           if (!href) return;
           var path;
           try {
@@ -82,41 +89,38 @@ const editMarkupEnabled = isEditMarkupEnabled();
           } catch (e) {
             return;
           }
-          if (path === '/search' || path === '/search/') {
-            link.setAttribute('data-astro-reload', '');
-            link.setAttribute('data-astro-prefetch', 'false');
+          if (path === "/search" || path === "/search/") {
+            link.setAttribute("data-astro-reload", "");
+            link.setAttribute("data-astro-prefetch", "false");
           }
         },
         true,
       );
     </script>
     <ClientRouter />
-    {
-      import.meta.env.PROD && (
-        <script
-          defer
-          is:inline
-          data-domain="timbenniks.dev"
-          src="https://plausible.io/js/script.js"
-        />
-      )
-    }
+    {import.meta.env.PROD && (
+      <script
+        defer
+        is:inline
+        data-domain="timbenniks.dev"
+        src="https://plausible.io/js/script.js"
+      />
+    )}
     <JsonLd data={baseGraph} />
     <slot name="head" />
     {
       // Only when edit markup is enabled (admin preview SSR, or TB_EDIT_MODE).
       // Bridge: ?edit=1 iframes. Hotspots: live site hover CTAs → admin editor.
-      editMarkupEnabled && (
-        <script is:inline type="module">
-          const params = new URLSearchParams(location.search);
-          const inEditFrame = params.get('edit') === '1' && window.parent !== window;
-          if (inEditFrame) {
-            import('/admin/bridge.js');
-          } else {
-            import('/admin/edit-hotspots.js');
-          }
-        </script>
-      )
+      editMarkupEnabled && <script is:inline type="module">
+        const params = new URLSearchParams(location.search);
+        const inEditFrame =
+          params.get("edit") === "1" && window.parent !== window;
+        if (inEditFrame) {
+          import("/admin/bridge.js");
+        } else {
+          import("/admin/edit-hotspots.js");
+        }
+      </script>
     }
   </head>
   <body class="bg-bg text-ink antialiased">
