@@ -1,0 +1,170 @@
+[
+  {
+    "title": "What is an LLM?",
+    "slug": "what-is-an-llm",
+    "url": "https://noddingalong.tech/videos/what-is-an-llm",
+    "premiere": "2026-12-08T15:00:00.000Z",
+    "summary": "A large language model (LLM) is the AI behind chatbots like ChatGPT and Claude: it predicts the next word, extremely well."
+  },
+  {
+    "title": "What are tokens?",
+    "slug": "what-are-tokens",
+    "url": "https://noddingalong.tech/videos/what-are-tokens",
+    "premiere": "2026-12-10T15:00:00.000Z",
+    "summary": "Tokens are the chunks of text AI models read and write, and the unit AI is priced and limited in."
+  },
+  {
+    "title": "What is a context window?",
+    "slug": "what-is-a-context-window",
+    "url": "https://noddingalong.tech/videos/what-is-a-context-window",
+    "premiere": "2026-12-15T15:00:00.000Z",
+    "summary": "A context window is how much text an AI model can take in at once, including your whole chat and its own reply."
+  },
+  {
+    "title": "What are AI hallucinations?",
+    "slug": "what-are-ai-hallucinations",
+    "url": "https://noddingalong.tech/videos/what-are-ai-hallucinations",
+    "premiere": "2026-12-17T15:00:00.000Z",
+    "summary": "AI hallucinations are confident, fluent answers that an AI simply made up."
+  },
+  {
+    "title": "What is prompt engineering?",
+    "slug": "what-is-prompt-engineering",
+    "url": "https://noddingalong.tech/videos/what-is-prompt-engineering",
+    "premiere": "2026-12-22T15:00:00.000Z",
+    "summary": "Prompt engineering is writing clear instructions so an AI gives you what you actually need."
+  },
+  {
+    "title": "What is an AI agent?",
+    "slug": "what-is-an-ai-agent",
+    "url": "https://noddingalong.tech/videos/what-is-an-ai-agent",
+    "premiere": "2026-12-29T15:00:00.000Z",
+    "summary": "An AI agent is an AI model that uses tools and takes actions in a loop to reach a goal, instead of only chatting."
+  },
+  {
+    "title": "What is MCP?",
+    "slug": "what-is-mcp",
+    "url": "https://noddingalong.tech/videos/what-is-mcp",
+    "premiere": "2027-01-05T15:00:00.000Z",
+    "summary": "MCP (Model Context Protocol) is an open standard for connecting AI apps to tools and data."
+  },
+  {
+    "title": "What are reasoning models?",
+    "slug": "what-are-reasoning-models",
+    "url": "https://noddingalong.tech/videos/what-are-reasoning-models",
+    "premiere": "2027-01-07T15:00:00.000Z",
+    "summary": "Reasoning models are AI models that work through a problem step by step before they answer."
+  },
+  {
+    "title": "What are embeddings?",
+    "slug": "what-are-embeddings",
+    "url": "https://noddingalong.tech/videos/what-are-embeddings",
+    "premiere": "2027-01-12T15:00:00.000Z",
+    "summary": "Embeddings turn text into lists of numbers so AI can search by meaning instead of exact words."
+  },
+  {
+    "title": "What is a vector database?",
+    "slug": "what-is-a-vector-database",
+    "url": "https://noddingalong.tech/videos/what-is-a-vector-database",
+    "premiere": "2027-01-14T15:00:00.000Z",
+    "summary": "A vector database stores embeddings and quickly finds the closest matches by meaning."
+  },
+  {
+    "title": "What is RAG?",
+    "slug": "what-is-rag",
+    "url": "https://noddingalong.tech/videos/what-is-rag",
+    "premiere": "2027-01-19T15:00:00.000Z",
+    "summary": "RAG (retrieval-augmented generation) lets an AI look things up in your documents before it answers."
+  },
+  {
+    "title": "What is fine-tuning?",
+    "slug": "what-is-fine-tuning",
+    "url": "https://noddingalong.tech/videos/what-is-fine-tuning",
+    "premiere": "2027-01-21T15:00:00.000Z",
+    "summary": "Fine-tuning trains an existing AI model further on your own examples so it behaves the way you want."
+  },
+  {
+    "title": "What is multimodal AI?",
+    "slug": "what-is-multimodal-ai",
+    "url": "https://noddingalong.tech/videos/what-is-multimodal-ai",
+    "premiere": "2027-01-26T15:00:00.000Z",
+    "summary": "Multimodal AI works with more than text: photos, audio, video and documents."
+  },
+  {
+    "title": "What is local AI?",
+    "slug": "what-is-local-ai",
+    "url": "https://noddingalong.tech/videos/what-is-local-ai",
+    "premiere": "2027-01-28T15:00:00.000Z",
+    "summary": "Local AI means running an AI model on your own laptop, phone or server instead of in someone else's cloud."
+  },
+  {
+    "title": "What happens when you press send?",
+    "slug": "what-happens-when-you-press-send",
+    "url": "https://noddingalong.tech/videos/what-happens-when-you-press-send",
+    "premiere": "2027-02-02T15:00:00.000Z",
+    "summary": "When you press send in ChatGPT or any AI chatbot, your message is packed with hidden instructions and the whole conversation, cut into tokens, sent to shared GPUs in a data centre, and answered one token at a time."
+  },
+  {
+    "title": "How does AI remember things?",
+    "slug": "how-does-ai-remember-things",
+    "url": "https://noddingalong.tech/videos/how-does-ai-remember-things",
+    "premiere": "2027-02-04T15:00:00.000Z",
+    "summary": "AI memory is a feature of the chat app, not the model: the app saves short notes about you outside the chat and sticks the relevant ones back onto your next request."
+  },
+  {
+    "title": "How does AI talk to other apps?",
+    "slug": "how-does-ai-talk-to-other-apps",
+    "url": "https://noddingalong.tech/videos/how-does-ai-talk-to-other-apps",
+    "premiere": "2027-02-09T15:00:00.000Z",
+    "summary": "When an AI assistant reads your calendar, sends an email or books a room, the AI itself never clicks anything. The app shows the model a menu of tools, the model fills in a request form, and the app runs it with a keycard you handed out once."
+  },
+  {
+    "title": "What is a voice clone?",
+    "slug": "what-is-a-voice-clone",
+    "url": "https://noddingalong.tech/videos/what-is-a-voice-clone",
+    "premiere": "2027-02-11T15:00:00.000Z",
+    "summary": "A voice clone is AI that has learned how one person sounds and can then say anything in their voice, from as little as a short clip of them online."
+  },
+  {
+    "title": "What is a deepfake?",
+    "slug": "what-is-a-deepfake",
+    "url": "https://noddingalong.tech/videos/what-is-a-deepfake",
+    "premiere": "2027-02-16T15:00:00.000Z",
+    "summary": "A deepfake is video, a photo or audio of a real person, made or altered by AI so they seem to say or do something they never did."
+  },
+  {
+    "title": "How do AI image generators work?",
+    "slug": "how-do-ai-image-generators-work",
+    "url": "https://noddingalong.tech/videos/how-do-ai-image-generators-work",
+    "premiere": "2027-02-18T15:00:00.000Z",
+    "summary": "AI image generators are models that learned from billions of captioned pictures to turn random static into a brand new image, one small step at a time, steered by your prompt."
+  },
+  {
+    "title": "Can you tell if it's AI?",
+    "slug": "can-you-tell-if-its-ai",
+    "url": "https://noddingalong.tech/videos/can-you-tell-if-its-ai",
+    "premiere": "2027-02-23T15:00:00.000Z",
+    "summary": "An AI detector guesses whether something was made by AI from patterns in it; provenance records where it actually came from, with a signed label (content credentials) or an invisible watermark added when it was made."
+  },
+  {
+    "title": "Where does your chat data go?",
+    "slug": "where-does-your-chat-data-go",
+    "url": "https://noddingalong.tech/videos/where-does-your-chat-data-go",
+    "premiere": "2027-02-25T15:00:00.000Z",
+    "summary": "Your chat data is everything you type into an AI chatbot: it leaves your device and is stored on the company's servers, where it can stay in your history, train future models, be read by a reviewer, or end up public through a shared link."
+  },
+  {
+    "title": "Why is AI biased?",
+    "slug": "why-is-ai-biased",
+    "url": "https://noddingalong.tech/videos/why-is-ai-biased",
+    "premiere": "2027-03-02T15:00:00.000Z",
+    "summary": "AI bias is when an AI system treats some people unfairly because it learned patterns from data that reflects past decisions, not because anyone programmed it to."
+  },
+  {
+    "title": "Who's to blame when AI is wrong?",
+    "slug": "who-is-responsible-when-ai-gets-it-wrong",
+    "url": "https://noddingalong.tech/videos/who-is-responsible-when-ai-gets-it-wrong",
+    "premiere": "2027-03-04T15:00:00.000Z",
+    "summary": "AI accountability means that when AI gets something wrong, the people and companies using it answer for it: the AI is a tool, so it can't be fined, fired or sued."
+  }
+]

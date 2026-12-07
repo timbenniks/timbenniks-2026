@@ -24,7 +24,8 @@
     "agentlint": "agentlint scan --agent --missions",
     "agentlint:local": "agentlint scan http://127.0.0.1:4321 --allow-private --agent --missions",
     "test:agents": "playwright test --config=playwright.agent.config.ts",
-    "test:build": "E2E_BASE_URL=http://127.0.0.1:4338 playwright test --config=playwright.build.config.ts"
+    "test:build": "E2E_BASE_URL=http://127.0.0.1:4338 playwright test --config=playwright.build.config.ts",
+    "sync:nodding-along": "node scripts/sync-nodding-along.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

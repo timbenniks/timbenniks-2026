@@ -118,6 +118,17 @@ function newSection(kind) {
         align: "left",
         cta: { label: "Read more", href: "/writing" }
       };
+    case "spotlight":
+      return {
+        kind: "spotlight",
+        eyebrow: "New project",
+        title: "Project name",
+        tagline: "One line that sells it.",
+        lede: "Two sentences on what it is and who it is for.",
+        image: sampleImage,
+        ctas: [{ label: "Visit the site", href: "https://example.com", variant: "primary" }],
+        tone: "accent"
+      };
     case "image-text":
       return {
         kind: "image-text",
@@ -369,7 +380,30 @@ const SECTION_FORM = {
       { key: "subline", type: "textarea" },
       { key: "imageSide", type: "select", options: ["left", "right"] },
       { key: "image.src", type: "url", label: "Image URL" },
-      { key: "image.alt", type: "text", label: "Image alt" }
+      { key: "image.alt", type: "text", label: "Image alt" },
+      { key: "announcement.label", type: "text", label: "Announcement label", hint: 'Optional "New:" link above the headline' },
+      { key: "announcement.href", type: "text", label: "Announcement link" }
+    ]
+  },
+  spotlight: {
+    fields: [
+      { key: "eyebrow", type: "text" },
+      { key: "title", type: "text" },
+      { key: "tagline", type: "text" },
+      { key: "lede", type: "textarea" },
+      { key: "mark", type: "url", label: "Logo mark URL", hint: "Square SVG/PNG shown beside the title" },
+      { key: "image.src", type: "url", label: "Image URL" },
+      { key: "image.alt", type: "text", label: "Image alt" },
+      { key: "tone", type: "select", options: ["accent", "dark"] },
+      {
+        key: "schedule",
+        type: "select",
+        options: ["nodding-along"],
+        allowEmpty: true,
+        emptyLabel: "None",
+        label: "Episode schedule",
+        hint: "Shows the next/latest episode from the bundled schedule"
+      }
     ]
   },
   "quote-callout": {
@@ -642,6 +676,19 @@ const SECTION_FORM = {
   }
 };
 const LIST_SPECS = {
+  spotlight: [
+    {
+      key: "ctas",
+      label: "CTAs",
+      min: 0,
+      create: () => ({ label: "New CTA", href: "/", variant: "secondary" }),
+      fields: [
+        { key: "label", type: "text" },
+        { key: "href", type: "text" },
+        { key: "variant", type: "select", options: VARIANT_CTA }
+      ]
+    }
+  ],
   hero: [
     {
       key: "ctas",

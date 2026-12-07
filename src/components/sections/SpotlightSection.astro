@@ -1,0 +1,287 @@
+---
+import { Image } from "astro:assets";
+import Section from "../primitives/Section.astro";
+import { editAttr, editListAttr, editPath } from "../../lib/admin/edit-path";
+import {
+  NODDING_ALONG_EPISODES,
+  formatPremiere,
+  scheduleAt,
+} from "../../lib/nodding-along";
+
+type Variant = "primary" | "secondary" | "accent" | "ghost";
+
+interface Props {
+  editBase?: string;
+  eyebrow?: string;
+  title: string;
+  tagline?: string;
+  lede?: string;
+  mark?: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  ctas?: { label: string; href: string; variant?: Variant }[];
+  schedule?: "nodding-along";
+  tone?: "accent" | "dark";
+}
+
+const {
+  editBase,
+  eyebrow,
+  title,
+  tagline,
+  lede,
+  mark,
+  image,
+  ctas = [],
+  schedule,
+  tone = "accent",
+} = Astro.props;
+
+// Build-time state; the inline script below re-evaluates it in the browser so
+// the card stays correct between deploys.
+const episodes = schedule === "nodding-along" ? NODDING_ALONG_EPISODES : [];
+const state = scheduleAt(new Date(), episodes);
+const clientEpisodes = episodes.map(({ title, url, premiere }) => ({ title, url, premiere }));
+
+const isExternal = (href: string) => href.startsWith("http");
+// Primary = solid light button, everything else = outline on the coloured band.
+// Ghost = plain underlined text link.
+const ctaClass = (variant: Variant | undefined, i: number) =>
+  variant === "ghost"
+    ? "border-transparent px-2! text-white underline underline-offset-4 decoration-white/50 hover:decoration-white"
+    : variant === "primary" || (variant === undefined && i === 0)
+      ? "bg-bg text-ink hover:bg-white border-transparent"
+      : "bg-transparent text-white border-white/45 hover:bg-white/10";
+---
+
+<Section
+  tone="plain"
+  padding="lg"
+  class:list={[
+    "relative isolate overflow-hidden text-white",
+    tone === "accent" ? "bg-accent" : "bg-bg-dark",
+  ]}
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-white/[0.07]"
+  >
+  </div>
+
+  <div
+    class:list={[
+      "grid grid-cols-1 items-center gap-12",
+      image && "lg:grid-cols-[1fr_1.05fr] lg:gap-16",
+    ]}
+  >
+    <div class="max-w-prose-lg">
+      {
+        eyebrow && (
+          <p
+            class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium uppercase tracking-wide"
+            {...editAttr(editPath(editBase, "eyebrow"))}
+          >
+            <span aria-hidden="true" class="size-1.5 rounded-full bg-white" />
+            {eyebrow}
+          </p>
+        )
+      }
+
+      <div class="mt-5 flex items-center gap-4 md:gap-5">
+        {
+          mark && (
+            <img
+              src={mark}
+              alt=""
+              width="72"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              class="size-14 shrink-0 md:size-[4.5rem]"
+            />
+          )
+        }
+        <h2
+          class="font-serif text-5xl leading-[0.95] font-semibold md:text-7xl"
+          {...editAttr(editPath(editBase, "title"))}
+        >
+          {title}
+        </h2>
+      </div>
+
+      {
+        tagline && (
+          <p
+            class="mt-5 font-serif text-2xl italic text-white/90 md:text-3xl"
+            {...editAttr(editPath(editBase, "tagline"))}
+          >
+            {tagline}
+          </p>
+        )
+      }
+      {
+        lede && (
+          <p
+            class="mt-5 text-lg text-white/85"
+            {...editAttr(editPath(editBase, "lede"))}
+          >
+            {lede}
+          </p>
+        )
+      }
+
+      {
+        episodes.length > 0 && (
+          <div
+            class="mt-8 rounded-2xl bg-bg p-5 text-ink shadow-xl shadow-black/15 md:p-6"
+            data-spotlight-schedule={JSON.stringify(clientEpisodes)}
+          >
+            <p
+              class:list={["mb-4 text-sm text-ink-muted", !state.latest && "hidden"]}
+              data-slot="latest"
+            >
+              <span class="font-medium text-ink">Out now:</span>{" "}
+              <a
+                href={state.latest?.url}
+                class="text-accent underline underline-offset-2"
+                data-slot="latest-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {state.latest?.title}
+              </a>
+            </p>
+
+            <div class:list={[!state.next && "hidden"]} data-slot="next">
+              <p class="text-xs font-medium uppercase tracking-wide text-accent">
+                Next episode
+              </p>
+              <a
+                href={state.next?.url}
+                class="mt-1 block font-serif text-2xl leading-tight text-ink no-underline hover:text-accent md:text-3xl"
+                data-slot="next-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {state.next?.title}
+              </a>
+              <p class="mt-1 text-sm text-ink-muted" data-slot="next-date">
+                {state.next?.premiere && `Premieres ${formatPremiere(state.next.premiere)}`}
+              </p>
+            </div>
+
+            <ul
+              class:list={[
+                "mt-4 space-y-2 border-t border-line pt-4 text-sm",
+                state.upcoming.length === 0 && "hidden",
+              ]}
+              data-slot="upcoming"
+            >
+              {[0, 1].map((i) => {
+                const ep = state.upcoming[i];
+                return (
+                  <li class:list={["flex gap-3", !ep && "hidden"]} data-slot="upcoming-item">
+                    <span class="w-24 shrink-0 text-ink-subtle" data-slot="date">
+                      {ep?.premiere && formatPremiere(ep.premiere, false)}
+                    </span>
+                    <span class="text-ink" data-slot="title">{ep?.title}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        (ctas.length > 0 || editBase) && (
+          <div
+            class="mt-8 flex flex-wrap items-center gap-3"
+            {...editListAttr(editPath(editBase, "ctas"))}
+          >
+            {ctas.map((cta, i) => (
+              <a
+                href={cta.href}
+                target={isExternal(cta.href) ? "_blank" : undefined}
+                rel={isExternal(cta.href) ? "noopener noreferrer" : undefined}
+                class:list={[
+                  "inline-flex items-center justify-center rounded-full border px-[22px] py-[11px] text-md font-medium whitespace-nowrap no-underline transition-colors duration-150",
+                  ctaClass(cta.variant, i),
+                ]}
+              >
+                <span {...editAttr(editPath(editBase, "ctas", i, "label"))}>{cta.label}</span>
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      image && (
+        <figure class="relative">
+          <div class="overflow-hidden rounded-2xl bg-bg shadow-2xl shadow-black/25 ring-1 ring-white/25 lg:rotate-[1.5deg]">
+            <div aria-hidden="true" class="flex gap-1.5 border-b border-line px-4 py-3">
+              <span class="size-2.5 rounded-full bg-line-strong" />
+              <span class="size-2.5 rounded-full bg-line-strong" />
+              <span class="size-2.5 rounded-full bg-line-strong" />
+            </div>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              widths={[480, 720, 960, 1280, 1488]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="lazy"
+              decoding="async"
+              class="block h-auto w-full"
+              {...editAttr(editPath(editBase, "image", "src"))}
+            />
+          </div>
+        </figure>
+      )
+    }
+  </div>
+</Section>
+
+<script>
+  import { formatPremiere, scheduleAt, type Episode } from "../../lib/nodding-along-schedule";
+
+  for (const card of document.querySelectorAll<HTMLElement>("[data-spotlight-schedule]")) {
+    let episodes: Episode[];
+    try {
+      episodes = JSON.parse(card.dataset.spotlightSchedule ?? "[]");
+    } catch {
+      continue;
+    }
+    const state = scheduleAt(new Date(), episodes);
+    const slot = (name: string) => card.querySelector<HTMLElement>(`[data-slot="${name}"]`);
+    const show = (el: HTMLElement | null, on: boolean) => el?.classList.toggle("hidden", !on);
+
+    const latestLink = slot("latest-link") as HTMLAnchorElement | null;
+    if (state.latest && latestLink) {
+      latestLink.href = state.latest.url;
+      latestLink.textContent = state.latest.title;
+    }
+    show(slot("latest"), Boolean(state.latest));
+
+    const nextLink = slot("next-link") as HTMLAnchorElement | null;
+    const nextDate = slot("next-date");
+    if (state.next && nextLink && nextDate) {
+      nextLink.href = state.next.url;
+      nextLink.textContent = state.next.title;
+      nextDate.textContent = state.next.premiere ? `Premieres ${formatPremiere(state.next.premiere)}` : "";
+    }
+    show(slot("next"), Boolean(state.next));
+
+    const items = card.querySelectorAll<HTMLElement>('[data-slot="upcoming-item"]');
+    items.forEach((li, i) => {
+      const ep = state.upcoming[i];
+      show(li, Boolean(ep));
+      if (!ep) return;
+      li.querySelector('[data-slot="date"]')!.textContent = ep.premiere ? formatPremiere(ep.premiere, false) : "";
+      li.querySelector('[data-slot="title"]')!.textContent = ep.title;
+    });
+    show(slot("upcoming"), state.upcoming.length > 0);
+  }
+</script>

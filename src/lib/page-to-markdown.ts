@@ -1,6 +1,7 @@
 import { siteUrl } from '../data/site';
 import type { PageData, PageSection } from './page-schema';
 import { pageMarkdownPath } from './markdown';
+import { NODDING_ALONG_EPISODES, formatPremiere, scheduleAt } from './nodding-along';
 
 function headlineText(h: { lead: string; em: string; tail: string }): string {
   return [h.lead, h.em, h.tail].filter((p) => p.trim()).join(' ');
@@ -27,6 +28,7 @@ function sectionToMarkdown(section: PageSection): string {
   switch (section.kind) {
     case 'hero': {
       const lines = [
+        section.announcement ? `New: [${section.announcement.label}](${section.announcement.href})` : '',
         `# ${headlineText(section.headline)}`,
         section.subline,
         ...ctaLine(section.ctas),
@@ -47,6 +49,25 @@ function sectionToMarkdown(section: PageSection): string {
       return [quote, section.attribution ? section.attribution : '']
         .filter(Boolean)
         .join('\n\n');
+    }
+    case 'spotlight': {
+      const lines = [
+        ...heading({ eyebrow: section.eyebrow, title: section.title }),
+        section.tagline ? `*${section.tagline}*` : '',
+        section.lede ?? '',
+      ];
+      if (section.schedule === 'nodding-along') {
+        const { latest, next, upcoming } = scheduleAt(new Date(), NODDING_ALONG_EPISODES);
+        if (latest) lines.push(`Out now: [${latest.title}](${latest.url})`);
+        const soon = [next, ...upcoming].filter((e) => e?.premiere);
+        if (soon.length) {
+          lines.push(
+            soon.map((e) => `- [${e!.title}](${e!.url}) (premieres ${formatPremiere(e!.premiere!)})`).join('\n'),
+          );
+        }
+      }
+      lines.push(...ctaLine(section.ctas));
+      return lines.filter(Boolean).join('\n\n');
     }
     case 'feature-split':
     case 'card-grid':

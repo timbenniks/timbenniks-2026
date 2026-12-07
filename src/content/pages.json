@@ -44,7 +44,44 @@
           "eager": true,
           "preload": true
         },
-        "imageSide": "right"
+        "imageSide": "right",
+        "announcement": {
+          "label": "Nodding Along: AI explained for the rest of the room",
+          "href": "/writing/everyone-nodded-nobody-asked"
+        }
+      },
+      {
+        "kind": "spotlight",
+        "eyebrow": "New project",
+        "title": "Nodding Along",
+        "tagline": "Stop nodding. Start knowing.",
+        "lede": "A YouTube channel and website that explains one AI term in about two minutes, for the product managers, marketers, designers and founders who sit in the meeting while everyone else drops jargon. No code, no hype, quite a lot of memes.",
+        "mark": "https://res.cloudinary.com/dwfcofnrd/image/upload/v1796631379/website/nodding-along-mark.svg",
+        "image": {
+          "src": "https://res.cloudinary.com/dwfcofnrd/image/upload/v1796630906/website/everyone-nodded-image-3.png",
+          "alt": "The noddingalong.tech home page",
+          "width": 1488,
+          "height": 930
+        },
+        "ctas": [
+          {
+            "label": "Watch on YouTube",
+            "href": "https://www.youtube.com/@NoddingAlong-b5j",
+            "variant": "primary"
+          },
+          {
+            "label": "Explore noddingalong.tech",
+            "href": "https://noddingalong.tech/",
+            "variant": "secondary"
+          },
+          {
+            "label": "Take the AI literacy test",
+            "href": "https://noddingalong.tech/test",
+            "variant": "ghost"
+          }
+        ],
+        "schedule": "nodding-along",
+        "tone": "accent"
       },
       {
         "kind": "feature-split",

@@ -50,6 +50,7 @@ type ToolSurface = WebMcpSurface | 'both';
 const SECTION_KIND_HELP = {
   hero: 'Primary page hero with headline, subline, CTAs, optional image',
   'quote-callout': 'Large quote / manifesto block',
+  spotlight: 'Full-bleed feature band for one project (logo mark, tagline, CTAs, optional live episode schedule)',
   'feature-split': 'Heading + live cards from a content collection',
   'card-grid': 'Grid of collection cards (writing, videos, speaking, projects)',
   'card-rows': 'Row list of collection cards (good for speaking)',

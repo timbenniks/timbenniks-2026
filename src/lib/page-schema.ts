@@ -49,6 +49,8 @@ export const pageSectionSchema = z.discriminatedUnion('kind', [
       )
       .optional(),
     imageSide: z.enum(['left', 'right']).default('right'),
+    /** Small "New: …" link above the headline. Remove it once the news is old. */
+    announcement: cta.optional(),
   }),
   z.object({
     kind: z.literal('quote-callout'),
@@ -254,6 +256,20 @@ export const pageSectionSchema = z.discriminatedUnion('kind', [
     ),
   }),
   z.object({
+    kind: z.literal('spotlight'),
+    eyebrow: z.string().optional(),
+    title: z.string(),
+    tagline: z.string().optional(),
+    lede: z.string().optional(),
+    /** Square logo mark shown beside the title (SVG or PNG URL). */
+    mark: z.url().optional(),
+    image: remoteImage.optional(),
+    ctas: z.array(ctaButton).default([]),
+    /** Live episode schedule pulled from a bundled data file. */
+    schedule: z.enum(['nodding-along']).optional(),
+    tone: z.enum(['accent', 'dark']).default('accent'),
+  }),
+  z.object({
     kind: z.literal('logo-row'),
     ...headingFields,
     tone,
@@ -380,6 +396,7 @@ export function defaultPathForId(id: string): string {
 export const SECTION_KINDS = [
   'hero',
   'quote-callout',
+  'spotlight',
   'feature-split',
   'card-grid',
   'card-rows',
